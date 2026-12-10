@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadPipeBot</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+    max-width: 44em;
+    margin: 2em auto;
+    padding: 0 1em;
+    color: #1d1d1f;
+  }
+  h1 { font-size: 1.8em; }
+  h2 { font-size: 1.25em; margin-top: 1.6em; }
+  code { background: #f2f2f4; padding: 0.1em 0.3em; border-radius: 3px; }
+  pre { background: #f2f2f4; padding: 0.8em; border-radius: 4px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<h1>LeadPipeBot</h1>
+
+<p>LeadPipeBot is the crawler of LeadPipe. LeadPipe is a provisional product name. The service finds public contact details of local businesses for its users.</p>
+
+<h2>Identity</h2>
+<p>The bot token is <code>LeadPipeBot</code>.</p>
+<p>The user agent sent with every request is <code>LeadPipeBot/1.0 (+https://fanchcapital.github.io/leadpipe-bot/)</code>.</p>
+
+<h2>What it reads</h2>
+<p>The bot reads only the public website that a business lists as its own. It reads a small number of pages per site, such as the home page, the contact page, the about page and the legal notice page.</p>
+<p>It looks for contact details of the business: email addresses, phone numbers, and links to its Facebook and Instagram pages.</p>
+<p>It does not log in. It does not submit forms. It does not follow links to other sites. It does not read the social platforms.</p>
+
+<h2>How it behaves</h2>
+<p>The bot reads <code>robots.txt</code> before any page. It reads the <code>robots.txt</code> of each host it contacts, including redirect targets.</p>
+<p>A <code>Disallow</code> rule is honored. If <code>robots.txt</code> has a group for <code>LeadPipeBot</code>, only that group applies. Otherwise the group for all agents applies.</p>
+<p>Requests to one site are spaced out. They are limited in number, size and time.</p>
+<p>A site that fails or refuses is left alone for days to weeks before a new try.</p>
+
+<h2>How to exclude a site</h2>
+<p>Option 1: add a rule to the <code>robots.txt</code> file of the site:</p>
+<pre>User-agent: LeadPipeBot
+Disallow: /</pre>
+<p>Option 2: write to <code>contact@leadpipe.app</code> with the domain.</p>
+<p>An exclusion request by email removes the domain from future crawls. It also removes the contact details already found on that domain.</p>
+
+<h2>Contact</h2>
+<p>Contact: <code>contact@leadpipe.app</code></p>
+</main>
+</body>
+</html>
